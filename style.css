@@ -1,0 +1,311 @@
+
+/* ==============================
+   LIBRARY MANAGEMENT SYSTEM
+   MODERN DASHBOARD DESIGN
+================================ */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Arial, sans-serif;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 25px;
+}
+
+body {
+    background: #f4f7fc;
+    display: flex;
+    color: #1e293b;
+}
+
+/* SIDEBAR */
+
+.sidebar {
+    width: 250px;
+    min-height: 100vh;
+    background: linear-gradient(180deg, #14213d, #1e3a66);
+    padding: 30px 18px;
+    position: fixed;
+    top: 0;
+    left: 0;
+    box-shadow: 4px 0 15px rgba(0,0,0,0.08);
+    z-index: 100;
+}
+
+.sidebar h2 {
+    color: white;
+    margin-bottom: 45px;
+    font-size: 23px;
+    text-align: center;
+    letter-spacing: 0.5px;
+}
+
+.sidebar a {
+    display: block;
+    color: #d6e0f0;
+    text-decoration: none;
+    padding: 15px;
+    margin-bottom: 12px;
+    border-radius: 9px;
+    font-size: 14px;
+    transition: 0.3s ease;
+}
+
+.sidebar a:hover {
+    background: #3b65a7;
+    color: white;
+    transform: translateX(5px);
+}
+
+/* MAIN CONTENT */
+
+.main-content {
+    margin-left: 250px;
+    padding: 35px 40px;
+    width: calc(100% - 250px);
+}
+
+/* HEADER */
+
+header {
+    background: white;
+    padding: 30px;
+    border-radius: 14px;
+    margin-bottom: 35px;
+    box-shadow: 0 4px 18px rgba(30, 50, 90, 0.05);
+    border-left: 5px solid #3b65c9;
+}
+
+header h1 {
+    color: #172554;
+    margin-bottom: 10px;
+    font-size: 29px;
+}
+
+header p {
+    color: #64748b;
+    font-size: 14px;
+}
+
+/* SECTIONS */
+
+section {
+    margin-bottom: 45px;
+    scroll-margin-top: 25px;
+}
+
+section h2 {
+    color: #172554;
+    margin-bottom: 22px;
+    font-size: 22px;
+}
+
+/* DASHBOARD CARDS */
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+}
+
+.card {
+    background: white;
+    padding: 27px;
+    border-radius: 13px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.04);
+    border-bottom: 4px solid #3b65c9;
+    transition: 0.3s ease;
+}
+
+.card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 10px 25px rgba(30,60,120,0.12);
+}
+
+.card h3 {
+    color: #64748b;
+    margin-bottom: 18px;
+    font-size: 15px;
+}
+
+.card p {
+    color: #2563eb;
+    font-size: 34px;
+    font-weight: bold;
+}
+
+/* TABLE DESIGN */
+
+table {
+    width: 100%;
+    background: white;
+    border-collapse: collapse;
+    border-radius: 10px;
+    overflow: hidden;
+    margin-bottom: 25px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.04);
+}
+
+th, td {
+    padding: 16px;
+    text-align: left;
+    border-bottom: 1px solid #e8edf5;
+}
+
+th {
+    background: #1e3a66;
+    color: white;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+td {
+    color: #334155;
+    font-size: 13px;
+}
+
+tbody tr:hover {
+    background: #f1f6ff;
+}
+
+/* FORM DESIGN */
+
+.form-box {
+    background: white;
+    padding: 28px;
+    border-radius: 13px;
+    margin-bottom: 30px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.04);
+}
+
+.form-box h2 {
+    margin-bottom: 18px;
+    font-size: 20px;
+}
+
+.form-box input {
+    width: 100%;
+    padding: 14px;
+    margin: 10px 0;
+    border: 1px solid #d6deea;
+    border-radius: 7px;
+    background: #fafcff;
+    font-size: 13px;
+    outline: none;
+    transition: 0.3s;
+}
+
+.form-box input:focus {
+    border-color: #3b65c9;
+    background: white;
+    box-shadow: 0 0 0 3px rgba(59,101,201,0.10);
+}
+
+.form-box input::placeholder {
+    color: #94a3b8;
+}
+
+.form-box label {
+    display: block;
+    margin-top: 12px;
+    color: #334155;
+    font-size: 13px;
+}
+
+/* BUTTONS */
+
+.form-box button {
+    background: #3159a6;
+    color: white;
+    padding: 13px 26px;
+    border: none;
+    border-radius: 7px;
+    cursor: pointer;
+    margin-top: 12px;
+    font-size: 13px;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+.form-box button:hover {
+    background: #172554;
+    transform: translateY(-2px);
+    box-shadow: 0 5px 12px rgba(23,37,84,0.2);
+}
+
+/* RESPONSIVE DESIGN */
+
+@media (max-width: 1000px) {
+
+    .main-content {
+        padding: 25px;
+    }
+
+    .cards {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 800px) {
+
+    .sidebar {
+        width: 180px;
+    }
+
+    .main-content {
+        margin-left: 180px;
+        width: calc(100% - 180px);
+        padding: 18px;
+    }
+
+    .cards {
+        grid-template-columns: 1fr;
+    }
+
+    table {
+        font-size: 12px;
+    }
+
+    th, td {
+        padding: 10px;
+    }
+}
+
+@media (max-width: 550px) {
+
+    body {
+        display: block;
+    }
+
+    .sidebar {
+        width: 100%;
+        min-height: auto;
+        position: relative;
+        padding: 15px;
+    }
+
+    .sidebar h2 {
+        margin-bottom: 15px;
+    }
+
+    .sidebar a {
+        display: inline-block;
+        padding: 10px;
+        margin: 3px;
+        font-size: 11px;
+    }
+
+    .main-content {
+        margin-left: 0;
+        width: 100%;
+        padding: 15px;
+    }
+
+    header h1 {
+        font-size: 22px;
+    }
+}

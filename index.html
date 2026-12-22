@@ -1,0 +1,256 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Library Management System</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="sidebar">
+    <div class="logo">
+        <span class="logo-icon">📚</span>
+        <h2>My Library</h2>
+    </div>
+
+    <p class="menu-title">MAIN MENU</p>
+
+    <a href="#dashboard" class="nav-link active">🏠 Dashboard</a>
+    <a href="#books" class="nav-link">📖 Manage Books</a>
+    <a href="#students" class="nav-link">👨‍🎓 Manage Students</a>
+    <a href="#issues" class="nav-link">🔄 Issue & Return</a>
+
+    <div class="sidebar-bottom">
+        <div class="library-note">
+            <span>✨</span>
+            <p>Knowledge is power. Keep reading!</p>
+        </div>
+        <p class="copyright">Library Management System</p>
+    </div>
+</div>
+
+<div class="main-content">
+
+    <header class="top-header">
+        <div>
+            <p class="welcome-text">WELCOME BACK 👋</p>
+            <h1>Library Dashboard</h1>
+            <p class="subtitle">Manage your library activities in one place.</p>
+        </div>
+
+        <div class="header-profile">
+            <div class="profile-icon">👤</div>
+            <div>
+                <strong>Administrator</strong>
+                <small>Library Admin</small>
+            </div>
+        </div>
+    </header>
+
+    <section id="dashboard">
+        <div class="section-heading">
+            <div>
+                <h2>Dashboard Overview</h2>
+                <p>Here is a quick overview of your library.</p>
+            </div>
+        </div>
+
+        <div class="cards">
+
+            <div class="card blue-card">
+                <div class="card-top">
+                    <span>Total Books</span>
+                    <div class="card-icon">📚</div>
+                </div>
+                <p id="totalBooks">Loading...</p>
+                <small>Books in the library</small>
+            </div>
+
+            <div class="card purple-card">
+                <div class="card-top">
+                    <span>Total Students</span>
+                    <div class="card-icon">👨‍🎓</div>
+                </div>
+                <p id="totalStudents">Loading...</p>
+                <small>Registered students</small>
+            </div>
+
+            <div class="card orange-card">
+                <div class="card-top">
+                    <span>Issued Books</span>
+                    <div class="card-icon">📤</div>
+                </div>
+                <p id="issuedBooks">Loading...</p>
+                <small>Currently issued books</small>
+            </div>
+
+        </div>
+
+        <div class="welcome-banner">
+            <div>
+                <span class="banner-label">YOUR DIGITAL LIBRARY</span>
+                <h2>Discover. Read. Learn.</h2>
+                <p>Keep your books and student records organized with ease.</p>
+                <a href="#books" class="banner-button">Explore Books →</a>
+            </div>
+            <div class="banner-illustration">📚</div>
+        </div>
+    </section>
+
+    <section id="books">
+        <div class="section-heading">
+            <div>
+                <h2>📖 Manage Books</h2>
+                <p>View and manage your library book collection.</p>
+            </div>
+        </div>
+
+        <div class="table-box">
+            <h3>Available Books</h3>
+
+            <div class="table-scroll">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Book Title</th>
+                            <th>Author</th>
+                            <th>Category</th>
+                            <th>Available Copies</th>
+                        </tr>
+                    </thead>
+                    <tbody id="booksTable"></tbody>
+                </table>
+            </div>
+        </div>
+
+        <div class="form-box">
+            <h3>➕ Add New Book</h3>
+            <p>Enter the details to add a new book.</p>
+
+            <form id="bookForm">
+                <input type="text" id="bookTitle" placeholder="Book Title" required>
+                <input type="text" id="bookAuthor" placeholder="Author Name" required>
+                <input type="text" id="bookCategory" placeholder="Category">
+                <input type="number" id="bookCopies" placeholder="Number of Copies" min="1" required>
+
+                <button type="submit">Add Book +</button>
+            </form>
+        </div>
+    </section>
+
+    <section id="students">
+        <div class="section-heading">
+            <div>
+                <h2>👨‍🎓 Manage Students</h2>
+                <p>View and register library students.</p>
+            </div>
+        </div>
+
+        <div class="table-box">
+            <h3>Registered Students</h3>
+
+            <div class="table-scroll">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Name</th>
+                            <th>Email</th>
+                            <th>Department</th>
+                        </tr>
+                    </thead>
+                    <tbody id="studentsTable"></tbody>
+                </table>
+            </div>
+        </div>
+
+        <div class="form-box">
+            <h3>➕ Register New Student</h3>
+            <p>Enter student information below.</p>
+
+            <form id="studentForm">
+                <input type="text" id="studentName" placeholder="Student Name" required>
+                <input type="email" id="studentEmail" placeholder="Email Address" required>
+                <input type="text" id="studentPhone" placeholder="Phone Number">
+                <input type="text" id="studentDepartment" placeholder="Department">
+
+                <button type="submit">Register Student +</button>
+            </form>
+        </div>
+    </section>
+
+    <section id="issues">
+        <div class="section-heading">
+            <div>
+                <h2>🔄 Issue & Return Books</h2>
+                <p>Manage book borrowing and returning activities.</p>
+            </div>
+        </div>
+
+        <div class="form-grid">
+
+            <div class="form-box">
+                <h3>📤 Issue a Book</h3>
+                <p>Enter book and student details.</p>
+
+                <form id="issueForm">
+                    <input type="number" id="issueBookId" placeholder="Enter Book ID" min="1" required>
+                    <input type="number" id="issueStudentId" placeholder="Enter Student ID" min="1" required>
+
+                    <label>Issue Date</label>
+                    <input type="date" id="issueDate" required>
+
+                    <label>Due Date</label>
+                    <input type="date" id="dueDate" required>
+
+                    <button type="submit">Issue Book</button>
+                </form>
+            </div>
+
+            <div class="form-box return-box">
+                <h3>📥 Return a Book</h3>
+                <p>Enter the issue ID to return a book.</p>
+
+                <form id="returnForm">
+                    <input type="number" id="returnIssueId" placeholder="Enter Issue ID" min="1" required>
+                    <button type="submit">Return Book</button>
+                </form>
+            </div>
+
+        </div>
+
+        <div class="table-box">
+            <h3>📋 Issue Records</h3>
+
+            <div class="table-scroll">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Issue ID</th>
+                            <th>Book</th>
+                            <th>Student</th>
+                            <th>Issue Date</th>
+                            <th>Due Date</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody id="issuesTable"></tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>© 2026 My Library | Library Management System</p>
+        <p>Designed for smarter library management 📚</p>
+    </footer>
+
+</div>
+
+<script src="app.js"></script>
+
+</body>
+</html>
